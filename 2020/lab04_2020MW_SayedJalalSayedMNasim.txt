@@ -1,0 +1,16 @@
+1) 2048
+2) 100
+3) 4096
+4) 250
+5) 300
+6) 250
+7) 250
+8) 4018
+9) 4104
+10) 1024
+11) invalid
+12) 1000 if multiply otherwise invalid
+13) S
+14) Pie
+15) 8236 since each char is 8 bits
+16) spring
