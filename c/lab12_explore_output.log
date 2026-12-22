@@ -1,0 +1,665 @@
+Script started on 2025-11-18 21:01:35-08:00 [TERM="xterm-256color" TTY="/dev/pts/12" COLUMNS="113" LINES="53"]
+[?2004h]0;ssayedmnasim@odin: ~/cs3600/c[01;32mssayedmnasim@odin[00m:[01;34m~/cs3600/c[00m$ ls
+[?2004llab12_explore_output.log  lab12_explore_time.log
+[?2004h]0;ssayedmnasim@odin: ~/cs3600/c[01;32mssayedmnasim@odin[00m:[01;34m~/cs3600/c[00m$ [7mcp -r /home/fac/melissa/public_html/cs3600/examples/week13/* .[27mcp -r /home/fac/melissa/public_html/cs3600/examples/week13/* .
+[?2004l[?2004h]0;ssayedmnasim@odin: ~/cs3600/c[01;32mssayedmnasim@odin[00m:[01;34m~/cs3600/c[00m$ [Kmake all
+[?2004lgcc -g -lpthread  row_reduce_thr.c -o row_reduce_thr -lm
+g++ -g row_reduce.cpp -o row_reduce 
+gcc -g -lpthread  -o cond-wait cond-wait.c
+gcc -g -lpthread  -o timed-wait timed-wait.c
+[?2004h]0;ssayedmnasim@odin: ~/cs3600/c[01;32mssayedmnasim@odin[00m:[01;34m~/cs3600/c[00m$ gdb cond-wait
+[?2004l[35;1mGNU gdb (Debian 13.1-3) 13.1[m
+Copyright (C) 2023 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <[32mhttp://gnu.org/licenses/gpl.html[m>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+[32m<https://www.gnu.org/software/gdb/bugs/>[m.
+Find the GDB manual and other documentation resources online at:
+    <[32mhttp://www.gnu.org/software/gdb/documentation/[m>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from [32mcond-wait[m...
+[?2004h(gdb) break main
+[?2004lBreakpoint 1 at [34m0x1208[m: file [32mcond-wait.c[m, line 30.
+[?2004h(gdb) watch loopcnt
+[?2004lHardware watchpoint 2: loopcnt
+[?2004h(gdb) run 20
+[?2004lStarting program: [32m/home/stu/ssayedmnasim/cs3600/c/cond-wait[m 20
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "[32m/lib/x86_64-linux-gnu/libthread_db.so.1[m".
+
+Breakpoint 1, [33mmain[m ([36margc[m=2, [36margv[m=0x7fffffffe208) at [32mcond-wait.c[m:30
+30	  if (argc==2) 
+[?2004h[?2004l[?2004h(gdb) info locals
+[?2004l[36mrc[m = 0
+[36mi[m = 0
+[36mtid[m = 0
+[36mT[m = 0
+[?2004h(gdb) print loopcnt
+[?2004l$1 = 10
+[?2004h(gdb) print argc v[1]
+[?2004l$2 = [34m0x7fffffffe4d6[m "20"
+[?2004h(gdb) print work2do
+[?2004l$3 = 0
+[?2004h(gdb) continue
+[?2004lContinuing.
+
+Hardware watchpoint 2: loopcnt
+
+Old value = 10
+New value = 20
+[33mmain[m ([36margc[m=2, [36margv[m=0x7fffffffe208) at [32mcond-wait.c[m:32
+32	  int rc=0;
+[?2004h[?2004l[?2004h(gdb) next
+[?2004l37	  time(&T);
+[?2004h[?2004l[?2004h(gdb) step
+[?2004l38	  printf("start time: %s", ctime(&T));
+[?2004h[?2004l[?2004h(gdb) break profunc
+[?2004lBreakpoint 3 at [34m0x555555555433[m: file [32mcond-wait.c[m, line 78.
+[?2004h(gdb) break 60
+[?2004lBreakpoint 4 at [34m0x555555555341[m: file [32mcond-wait.c[m, line 60.
+[?2004h(gdb) watch work2s do
+[?2004lHardware watchpoint 5: work2do
+[?2004h(gdb) info breakpoints
+[?2004lNum     Type           Disp Enb Address            What
+1       breakpoint     keep y   [34m0x0000555555555208[m in [33mmain[m at [32mcond-wait.c[m:30
+	breakpoint already hit 1 time
+2       hw watchpoint  keep y                      loopcnt
+	breakpoint already hit 1 time
+3       breakpoint     keep y   [34m0x0000555555555433[m in [33mprofunc[m at [32mcond-wait.c[m:78
+4       breakpoint     keep y   [34m0x0000555555555341[m in [33mmain[m at [32mcond-wait.c[m:60
+5       hw watchpoint  keep y                      work2do
+[?2004h(gdb) backtrace
+[?2004l#0  [33mmain[m ([36margc[m=2, [36margv[m=0x7fffffffe208) at [32mcond-wait.c[m:38
+[?2004h(gdb) delete breakpoints
+[?2004l[?2004hDelete all breakpoints? (y or n) y
+[?2004l[?2004h(gdb) l quit
+[?2004l[?2004hA debugging session is active.
+
+	Inferior 1 [process 1770608] will be killed.
+
+Quit anyway? (y or n) y
+[?2004l[?2004h]0;ssayedmnasim@odin: ~/cs3600/c[01;32mssayedmnasim@odin[00m:[01;34m~/cs3600/c[00m$ gdb cond-wait
+[?2004l[35;1mGNU gdb (Debian 13.1-3) 13.1[m
+Copyright (C) 2023 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <[32mhttp://gnu.org/licenses/gpl.html[m>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+[32m<https://www.gnu.org/software/gdb/bugs/>[m.
+Find the GDB manual and other documentation resources online at:
+    <[32mhttp://www.gnu.org/software/gdb/documentation/[m>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from [32mcond-wait[m...
+[?2004h(gdb) break main
+[?2004lBreakpoint 1 at [34m0x1208[m: file [32mcond-wait.c[m, line 30.
+[?2004h(gdb) watch rc
+[?2004lNo symbol "rc" in current context.
+[?2004h(gdb) run 79 0
+[?2004lStarting program: [32m/home/stu/ssayedmnasim/cs3600/c/cond-wait[m 70
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "[32m/lib/x86_64-linux-gnu/libthread_db.so.1[m".
+
+Breakpoint 1, [33mmain[m ([36margc[m=2, [36margv[m=0x7fffffffe208) at [32mcond-wait.c[m:30
+30	  if (argc==2) 
+[?2004h[?2004l[?2004h(gdb) quit
+[?2004l[?2004hA debugging session is active.
+
+	Inferior 1 [process 1773566] will be killed.
+
+Quit anyway? (y or n) y
+[?2004l[?2004h]0;ssayedmnasim@odin: ~/cs3600/c[01;32mssayedmnasim@odin[00m:[01;34m~/cs3600/c[00m$ time ./row_reu duce
+[?2004l
+ C allocating(malloc) 1024 X 1025 matrix ... 
+ initializing 1024 X 1025 matrix ... 
+  1.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     0.00+  0.00i
+  0.00+  0.00i   1.00+  0.00i   0.00+  0.00i   0.00+  0.00i     1.00+  0.00i
+  0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00+  0.00i     2.00+  0.00i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   1.00+  0.00i     3.00+  0.00i
+ scrambling 1024 X 1025 matrix ... 
+ ... min_norm=0.00 max_norm=38717.49 
+ renorming 1024 X 1025 matrix ... 
+ ... min_norm=0.00 max_norm=99.99 
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     3.99+  4.33i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i    -5.20+  3.03i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i    -1.12  -5.37i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   -13.91+ 18.15i
+ starting row reduction of 1024 X 1025 matrix ... 
+ ... on row  100 of 1024 X 1025 matrix ... 
+ ... on row  200 of 1024 X 1025 matrix ... 
+ ... on row  300 of 1024 X 1025 matrix ... 
+ ... on row  400 of 1024 X 1025 matrix ... 
+ ... on row  500 of 1024 X 1025 matrix ... 
+ ... on row  600 of 1024 X 1025 matrix ... 
+ ... on row  700 of 1024 X 1025 matrix ... 
+ ... on row  800 of 1024 X 1025 matrix ... 
+ ... on row  900 of 1024 X 1025 matrix ... 
+ ... on row 1000 of 1024 X 1025 matrix ... 
+  1.00+  0.00i   0.00+  0.00i   0.00+  0.00i  -0.00  -0.00i    -0.00  -0.00i
+  0.00  -0.00i   1.00+  0.00i   0.00+  0.00i   0.00  -0.00i     1.00+  0.00i
+  0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00  -0.00i     2.00  -0.00i
+  0.00  -0.00i   0.00+  0.00i   0.00+  0.00i   1.00+  0.00i     3.00  -0.00i
+ checking solution of 1024 X 1025 linear system ... 
+ solution is valid.
+
+
+real	0m12.339s
+user	0m12.335s
+sys	0m0.004s
+[?2004h]0;ssayedmnasim@odin: ~/cs3600/c[01;32mssayedmnasim@odin[00m:[01;34m~/cs3600/c[00m$ time nice -n +10 ./row_reduce
+[?2004l
+ C allocating(malloc) 1024 X 1025 matrix ... 
+ initializing 1024 X 1025 matrix ... 
+  1.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     0.00+  0.00i
+  0.00+  0.00i   1.00+  0.00i   0.00+  0.00i   0.00+  0.00i     1.00+  0.00i
+  0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00+  0.00i     2.00+  0.00i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   1.00+  0.00i     3.00+  0.00i
+ scrambling 1024 X 1025 matrix ... 
+ ... min_norm=0.00 max_norm=32858.56 
+ renorming 1024 X 1025 matrix ... 
+ ... min_norm=0.00 max_norm=99.99 
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     1.76+  3.88i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     9.02 -20.32i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i    14.81+  5.98i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i    21.08  -7.86i
+ starting row reduction of 1024 X 1025 matrix ... 
+ ... on row  100 of 1024 X 1025 matrix ... 
+ ... on row  200 of 1024 X 1025 matrix ... 
+ ... on row  300 of 1024 X 1025 matrix ... 
+ ... on row  400 of 1024 X 1025 matrix ... 
+ ... on row  500 of 1024 X 1025 matrix ... 
+ ... on row  600 of 1024 X 1025 matrix ... 
+ ... on row  700 of 1024 X 1025 matrix ... 
+ ... on row  800 of 1024 X 1025 matrix ... 
+ ... on row  900 of 1024 X 1025 matrix ... 
+ ... on row 1000 of 1024 X 1025 matrix ... 
+  1.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     0.00  -0.00i
+  0.00+  0.00i   1.00+  0.00i   0.00+  0.00i   0.00+  0.00i     1.00+  0.00i
+  0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00+  0.00i     2.00  -0.00i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   1.00+  0.00i     3.00  -0.00i
+ checking solution of 1024 X 1025 linear system ... 
+ solution is valid.
+
+
+real	0m11.635s
+user	0m11.614s
+sys	0m0.021s
+[?2004h]0;ssayedmnasim@odin: ~/cs3600/c[01;32mssayedmnasim@odin[00m:[01;34m~/cs3600/c[00m$ time nice -n +10 ./row_reduce- _thr 2
+[?2004l
+ using 2 cpus ..
+ C allocating(malloc) 1024 X 1025 matrix ... 
+ initializing 1024 X 1025 matrix ... 
+  1.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     0.00+  0.00i
+  0.00+  0.00i   1.00+  0.00i   0.00+  0.00i   0.00+  0.00i     1.00+  0.00i
+  0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00+  0.00i     2.00+  0.00i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   1.00+  0.00i     3.00+  0.00i
+ scrambling 1024 X 1025 matrix ... 
+ ... min_norm=0.00 max_norm=22017.52 
+ renorming 1024 X 1025 matrix ... 
+ ... min_norm=0.00 max_norm=99.99 
+  0.00+  0.00i   0.00  -0.00i   0.00+  0.00i   0.00+  0.00i    12.79+  2.71i
+  0.00+  0.00i   0.01+  0.01i   0.00+  0.00i   0.00+  0.00i    24.73  -4.28i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i    -9.03+  0.88i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i    20.14+  2.25i
+ starting row reduction of 1024 X 1025 matrix ... 
+..reduce_rows() instantiating matmode=0 cpus=2
+..reduce_rows() instantiating matmode=1 cpus=2
+ ... on row  100 of 1024 X 1025 matrix ... 
+ ... on row  200 of 1024 X 1025 matrix ... 
+ ... on row  300 of 1024 X 1025 matrix ... 
+ ... on row  400 of 1024 X 1025 matrix ... 
+ ... on row  500 of 1024 X 1025 matrix ... 
+ ... on row  600 of 1024 X 1025 matrix ... 
+ ... on row  700 of 1024 X 1025 matrix ... 
+ ... on row  800 of 1024 X 1025 matrix ... 
+ ... on row  900 of 1024 X 1025 matrix ... 
+ ... on row 1000 of 1024 X 1025 matrix ... 
+..reduce_row(mode=0) returned 0 from pthread_join
+..reduce_row(mode=1) returned 0 from pthread_join
+  1.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     0.00+  0.00i
+  0.00+  0.00i   1.00  -0.00i   0.00+  0.00i   0.00+  0.00i     1.00  -0.00i
+  0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00+  0.00i     2.00+  0.00i
+ -0.00+  0.00i  -0.00+  0.00i  -0.00+  0.00i   1.00+  0.00i     3.00  -0.00i
+ checking solution of 1024 X 1025 linear system ... 
+ solution is valid.
+
+
+real	0m3.535s
+user	0m5.434s
+sys	0m0.029s
+[?2004h]0;ssayedmnasim@odin: ~/cs3600/c[01;32mssayedmnasim@odin[00m:[01;34m~/cs3600/c[00m$ time nice -n +10 ./row_reduce_thr 2 4
+[?2004l
+ using 4 cpus ..
+ C allocating(malloc) 1024 X 1025 matrix ... 
+ initializing 1024 X 1025 matrix ... 
+  1.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     0.00+  0.00i
+  0.00+  0.00i   1.00+  0.00i   0.00+  0.00i   0.00+  0.00i     1.00+  0.00i
+  0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00+  0.00i     2.00+  0.00i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   1.00+  0.00i     3.00+  0.00i
+ scrambling 1024 X 1025 matrix ... 
+ ... min_norm=0.00 max_norm=32307.18 
+ renorming 1024 X 1025 matrix ... 
+ ... min_norm=0.00 max_norm=99.99 
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i    -4.97  -2.93i
+ -0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i    -7.17 -11.04i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   -23.71+ 11.20i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   -16.29+  0.49i
+..reduce_rows() instantiating matmode=0 cpus=4
+..reduce_rows() instantiating matmode=1 cpus=4
+..reduce_rows() instantiating matmode=2 cpus=4
+ starting row reduction of 1024 X 1025 matrix ... 
+..reduce_rows() instantiating matmode=3 cpus=4
+ ... on row  100 of 1024 X 1025 matrix ... 
+ ... on row  200 of 1024 X 1025 matrix ... 
+ ... on row  300 of 1024 X 1025 matrix ... 
+ ... on row  400 of 1024 X 1025 matrix ... 
+ ... on row  500 of 1024 X 1025 matrix ... 
+ ... on row  600 of 1024 X 1025 matrix ... 
+ ... on row  700 of 1024 X 1025 matrix ... 
+ ... on row  800 of 1024 X 1025 matrix ... 
+ ... on row  900 of 1024 X 1025 matrix ... 
+ ... on row 1000 of 1024 X 1025 matrix ... 
+..reduce_row(mode=0) returned 0 from pthread_join
+..reduce_row(mode=1) returned 0 from pthread_join
+..reduce_row(mode=2) returned 0 from pthread_join
+..reduce_row(mode=3) returned 0 from pthread_join
+  1.00+  0.00i   0.00+ -0.00i   0.00+ -0.00i   0.00+ -0.00i    -0.00+  0.00i
+  0.00+  0.00i   1.00+  0.00i   0.00+  0.00i   0.00+  0.00i     1.00+  0.00i
+  0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00+  0.00i     2.00  -0.00i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   1.00+  0.00i     3.00  -0.00i
+ checking solution of 1024 X 1025 linear system ... 
+ solution is valid.
+
+
+real	0m2.724s
+user	0m5.799s
+sys	0m0.052s
+[?2004h]0;ssayedmnasim@odin: ~/cs3600/c[01;32mssayedmnasim@odin[00m:[01;34m~/cs3600/c[00m$ time nice -n +10 ./row_reduce_thr 4 9 8
+[?2004l
+ using 8 cpus ..
+ C allocating(malloc) 1024 X 1025 matrix ... 
+ initializing 1024 X 1025 matrix ... 
+  1.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     0.00+  0.00i
+  0.00+  0.00i   1.00+  0.00i   0.00+  0.00i   0.00+  0.00i     1.00+  0.00i
+  0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00+  0.00i     2.00+  0.00i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   1.00+  0.00i     3.00+  0.00i
+ scrambling 1024 X 1025 matrix ... 
+ ... min_norm=0.00 max_norm=27546.92 
+ renorming 1024 X 1025 matrix ... 
+ ... min_norm=0.00 max_norm=99.99 
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   -14.32+ 11.99i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     4.33  -4.20i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     6.81+  5.22i
+  0.00+  0.00i   0.00  -0.00i   0.00+  0.00i   0.00+  0.00i    -4.69+  6.67i
+..reduce_rows() instantiating matmode=0 cpus=8
+..reduce_rows() instantiating matmode=2 cpus=8
+..reduce_rows() instantiating matmode=1 cpus=8
+..reduce_rows() instantiating matmode=3 cpus=8
+..reduce_rows() instantiating matmode=4 cpus=8
+..reduce_rows() instantiating matmode=5 cpus=8
+..reduce_rows() instantiating matmode=6 cpus=8
+ starting row reduction of 1024 X 1025 matrix ... 
+..reduce_rows() instantiating matmode=7 cpus=8
+ ... on row  100 of 1024 X 1025 matrix ... 
+ ... on row  200 of 1024 X 1025 matrix ... 
+ ... on row  300 of 1024 X 1025 matrix ... 
+ ... on row  400 of 1024 X 1025 matrix ... 
+ ... on row  500 of 1024 X 1025 matrix ... 
+ ... on row  600 of 1024 X 1025 matrix ... 
+ ... on row  700 of 1024 X 1025 matrix ... 
+ ... on row  800 of 1024 X 1025 matrix ... 
+ ... on row  900 of 1024 X 1025 matrix ... 
+ ... on row 1000 of 1024 X 1025 matrix ... 
+..reduce_row(mode=0) returned 0 from pthread_join
+..reduce_row(mode=1) returned 0 from pthread_join
+..reduce_row(mode=2) returned 0 from pthread_join
+..reduce_row(mode=3) returned 0 from pthread_join
+..reduce_row(mode=4) returned 0 from pthread_join
+..reduce_row(mode=5) returned 0 from pthread_join
+..reduce_row(mode=6) returned 0 from pthread_join
+..reduce_row(mode=7) returned 0 from pthread_join
+  1.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     0.00+  0.00i
+  0.00+  0.00i   1.00+  0.00i   0.00+  0.00i   0.00+  0.00i     1.00  -0.00i
+  0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00+  0.00i     2.00+  0.00i
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   1.00  -0.00i     3.00+  0.00i
+ checking solution of 1024 X 1025 linear system ... 
+ solution is valid.
+
+
+real	0m2.447s
+user	0m7.415s
+sys	0m0.036s
+[?2004h]0;ssayedmnasim@odin: ~/cs3600/c[01;32mssayedmnasim@odin[00m:[01;34m~/cs3600/c[00m$ time nice -n +10 ./row_reduce_thr 8 -1
+[?2004l
+ invalid number of cpus='-'.. terminating.
+
+
+real	0m0.002s
+user	0m0.001s
+sys	0m0.002s
+[?2004h]0;ssayedmnasim@odin: ~/cs3600/c[01;32mssayedmnasim@odin[00m:[01;34m~/cs3600/c[00m$ ls
+[?2004lMakefile     lab12_explore_output.log  row_reduce.cpp    scheduling-tutorial-results  [0m[01;32mtimed-wait[0m
+[01;32mcond-wait[0m    lab12_explore_time.log    [01;32mrow_reduce_thr[0m    scheduling-tutorial.txt      timed-wait.c
+cond-wait.c  [01;32mrow_reduce[0m                row_reduce_thr.c  sysctl.out
+[?2004h]0;ssayedmnasim@odin: ~/cs3600/c[01;32mssayedmnasim@odin[00m:[01;34m~/cs3600/c[00m$ vi lab12_explore_output.log 
+[?2004l[?1049h[22;0;0t[>4;2m[?1h=[?2004h[?1004h[1;53r[?12h[?12l[22;2t[22;1t[27m[23m[29m[m[H[2J[?25l[53;1H"lab12_explore_output.log" [noeol] 326L, 16384B[2;1H½[6n[2;1H  [3;1HPzz\[0%m[6n[3;1H           [1;1H[>c]10;?]11;?[1;1HScript started on 2025-11-18 21:01:35-08:00 [TERM="xterm-256color" TTY="/dev/pts/12" COLUMNS="113" LINES="53"]
+[38;5;81m^[[m[?2004h[38;5;81m^[[m]0;ssayedmnasim@odin: ~/cs3600/c[38;5;81m^G^[[m[01;32mssayedmnasim@odin[38;5;81m^[[m[00m:[38;5;81m^[[m[01;34m~/cs3600/c[38;5;81m^[[m[00m$ ls[38;5;81m^M[m[2;110H[K[3;1H[38;5;81m^[[m[?2004l[38;5;81m^M[mlab12_explore_output.log  lab12_explore_time.log[38;5;81m^M[m[3;62H[K[4;1H[38;5;81m^[[m[?2004h[38;5;81m^[[m]0;ssayedmnasim@odin: ~/cs3600/c[38;5;81m^G^[[m[01;32mssayedmnasim@odin[38;5;81m^[[m[00m:[38;5;81m^[[m[01;34m~/cs3600/c[38;5;81m^[[m[00m$ [38;5;81m^[[m[7mcp  [5;1H-r /home/fac/melissa/public_html/cs3600/examples/week13/* .[38;5;81m^[[m[27m[38;5;81m^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^HH[6;1H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H^H[mcp -r /home/fac/melissa/public_html/cc[7;1Hs3600/examples/week13/* .[38;5;81m^M
+^[[m[?2004l[38;5;81m^M^[[m[?2004h[38;5;81m^[[m]0;ssayedmnasim@odin: ~/cs3600/c[38;5;81m^G^[[m[01;32mssayedmnasim@odin[38;5;81m^[[m[00m:[38;5;81m^[[m[01;34m~/cs3600/c[38;5;81m^[[m[000[9;1Hm$ [38;5;81m^[[m[Kmake all[38;5;81m^M
+^[[m[?2004l[38;5;81m^M[mgcc -g -lpthread  row_reduce_thr.c -o row_reduce_thr -lm[38;5;81m^M[m
+g++ -g row_reduce.cpp -o row_reduce [38;5;81m^M[m
+gcc -g -lpthread  -o cond-wait cond-wait.c[38;5;81m^M[m
+gcc -g -lpthread  -o timed-wait timed-wait.c[38;5;81m^M
+^[[m[?2004h[38;5;81m^[[m]0;ssayedmnasim@odin: ~/cs3600/c[38;5;81m^G^[[m[01;32mssayedmnasim@odin[38;5;81m^[[m[00m:[38;5;81m^[[m[01;34m~/cs3600/c[38;5;81m^[[m[00m$ gdb condd[15;1H-wait[38;5;81m^M
+^[[m[?2004l[38;5;81m^M^[[m[35;1mGNU gdb (Debian 13.1-3) 13.1[38;5;81m^[[m[m[38;5;81m^M[m
+Copyright (C) 2023 Free Software Foundation, Inc.[38;5;81m^M[m
+License GPLv3+: GNU GPL version 3 or later <[38;5;81m^[[m[32mhttp://gnu.org/licenses/gpl.html[38;5;81m^[[m[m>[38;5;81m^M[m
+This is free software: you are free to change and redistribute it.[38;5;81m^M[m
+There is NO WARRANTY, to the extent permitted by law.[38;5;81m^M[m
+Type "show copying" and "show warranty" for details.[38;5;81m^M[m
+This GDB was configured as "x86_64-linux-gnu".[38;5;81m^M[m
+Type "show configuration" for configuration details.[38;5;81m^M[m
+For bug reporting instructions, please see:[38;5;81m^M
+^[[m[32m<https://www.gnu.org/software/gdb/bugs/>[38;5;81m^[[m[m.[38;5;81m^M[m
+Find the GDB manual and other documentation resources online at:[38;5;81m^M[m
+    <[38;5;81m^[[m[32mhttp://www.gnu.org/software/gdb/documentation/[38;5;81m^[[m[m>.[38;5;81m^M
+^M[m
+For help, type "help".[38;5;81m^M[m
+Type "apropos word" to search for commands related to "word"...[38;5;81m^M[m
+Reading symbols from [38;5;81m^[[m[32mcond-wait[38;5;81m^[[m[m...[38;5;81m^M
+^[[m[?2004h(gdb) break main[38;5;81m^M
+^[[m[?2004l[38;5;81m^M[mBreakpoint 1 at [38;5;81m^[[m[34m0x1208[38;5;81m^[[m[m: file [38;5;81m^[[m[32mcond-wait.c[38;5;81m^[[m[m, line 30.[38;5;81m^M
+^[[m[?2004h(gdb) watch loopcnt[38;5;81m^M
+^[[m[?2004l[38;5;81m^M[mHardware watchpoint 2: loopcnt[38;5;81m^M
+^[[m[?2004h(gdb) run 20[38;5;81m^M
+^[[m[?2004l[38;5;81m^M[mStarting program: [38;5;81m^[[m[32m/home/stu/ssayedmnasim/cs3600/c/cond-wait[38;5;81m^[[m[m 20[38;5;81m^M[m
+[Thread debugging using libthread_db enabled][38;5;81m^M[m
+Using host libthread_db library "[38;5;81m^[[m[32m/lib/x86_64-linux-gnu/libthread_db.so.1[38;5;81m^[[m[m".[38;5;81m^M
+^M[m
+Breakpoint 1, [38;5;81m^[[m[33mmain[38;5;81m^[[m[m ([38;5;81m^[[m[36margc[38;5;81m^[[m[m=2, [38;5;81m^[[m[36margv[38;5;81m^[[m[m=0x7fffffffe208) at [38;5;81m^[[m[32mcond-wait.c[38;5;81m^[[m[m:30[38;5;81m^M[m
+30    if (argc==2) [38;5;81m^M
+^[[m[?2004h[38;5;81m^[[m[?2004l[38;5;81m^M^[[m[?2004h(gdb) info locals[38;5;81m^M
+^[[m[?2004l[38;5;81m^M^[[m[36mrc[38;5;81m^[[m[m = 0[38;5;81m^M
+^[[m[36mi[38;5;81m^[[m[m = 0[38;5;81m^M
+^[[m[36mtid[38;5;81m^[[m[m = 0[38;5;81m^M
+^[[m[36mT[38;5;81m^[[m[m = 0[38;5;81m^M
+^[[m[?2004h(gdb) print loopcnt[38;5;81m^M
+^[[m[?2004l[38;5;81m^M[m$1 = 10[38;5;81m^M
+^[[m[?2004h(gdb) print argc[38;5;81m^H[m [38;5;81m^H[mv[1][38;5;81m^M
+^[[m[?2004l[38;5;81m^M[m$2 = [38;5;81m^[[m[34m0x7fffffffe4d6[38;5;81m^[[m[m "20"[38;5;81m^M
+^[[m[?2004h(gdb) print work2do[38;5;81m^M[m[53;96H1,1[11CTop[1;1H[?25h[?4m[?25l[53;86H~@k[1;1H[53;86H   [2;1H[53;96H2[2;1H[?25h[?25l[53;86H~@k[2;1H[53;86H   [3;1H[53;96H3[3;1H[?25h[?25l[53;86H~@k[3;1H[53;86H   [4;1H[53;96H4[4;1H[?25h[?25l[53;86H~@k[4;1H[53;86H   [8;1H[53;96H5[8;1H[?25h[?25l[53;86H~@k[8;1H[53;86H   [10;1H[53;96H6[10;1H[?25h[?25l[53;96H7[11;1H[?25h[?25l[53;86H~@k[11;1H[53;86H   [12;1H[53;96H8[12;1H[?25h[?25l[53;86H~@k[12;1H[53;86H   [13;1H[53;96H9[13;1H[?25h[?25l[53;86H~@k[13;1H[53;86H   [14;1H[53;96H10,1[14;1H[?25h[?25l[53;97H1[16;1H[?25h[?25l[53;86H~@k[16;1H[53;86H   [17;1H[53;97H2[17;1H[?25h[?25l[53;97H3[18;1H[?25h[?25l[53;86H~@k[18;1H[53;86H   [19;1H[53;97H4[19;1H[?25h[?25l[53;86H~@k[19;1H[53;86H   [20;1H[53;97H5[20;1H[?25h[?25l[53;86H~@k[20;1H[53;86H   [21;1H[53;97H6[21;1H[?25h[?25l[53;86H~@k[21;1H[53;86H   [22;1H[53;97H7[22;1H[?25h[?25l[53;86H~@k[22;1H[53;86H   [23;1H[53;97H8[23;1H[?25h[?25l[53;86H~@k[23;1H[53;86H   [24;1H[53;97H9[24;1H[?25h[?25l[53;86H~@k[24;1H[53;86H   [25;1H[53;96H20[25;1H[?25h[?25l[53;86H~@k[25;1H[53;86H   [26;1H[53;97H1[26;1H[?25h[?25l[53;86H~@k[26;1H[53;86H   [27;1H[53;97H2[27;1H[?25h[?25l[53;86H~@k[27;1H[53;86H   [28;1H[53;97H3[28;1H[?25h[?25l[53;86H~@k[28;1H[53;86H   [29;1H[53;97H4[29;1H[?25h[?25l[53;86H~@k[29;1H[53;86H   [30;1H[53;97H5[30;1H[?25h[?25l[53;86H~@k[30;1H[53;86H   [31;1H[53;97H6[31;1H[?25h[?25l[53;86H~@k[31;1H[53;86H   [32;1H[53;97H7[32;1H[?25h[?25l[53;86H~@k[32;1H[53;86H   [33;1H[53;97H8[33;1H[?25h[?25l[53;86H~@k[33;1H[53;86H   [34;1H[53;97H9[34;1H[?25h[?25l[53;86H~@k[34;1H[53;86H   [35;1H[53;96H30[35;1H[?25h[?25l[53;86H~@k[35;1H[53;86H   [36;1H[53;97H1[36;1H[?25h[?25l[53;86H~@k[36;1H[53;86H   [37;1H[53;97H2[37;1H[?25h[?25l[53;86H~@k[37;1H[53;86H   [38;1H[46m[[43C][m[53;97H3[38;1H[?25h[?25l[53;86H~@k[38;1H[53;86H   [39;1H[38;1H[[43C][53;97H4[39;1H[?25h[?25l[53;86H~@k[39;1H[53;86H   [40;1H[53;97H5[40;1H[?25h[?25l[53;97H6[41;1H[?25h[?25l[53;86H~@k[41;1H[53;86H   [42;1H[53;97H7[42;1H[?25h[?25l[53;86H~@k[42;1H[53;86H   [43;1H[53;97H8[43;1H[?25h[?25l[53;86H~@k[43;1H[53;86H   [44;1H[53;97H9[44;1H[?25h[?25l[53;86H~@k[44;1H[53;86H   [45;1H[53;96H40[45;1H[?25h[?25l[53;97H1[46;1H[?25h[?25l[53;97H2[47;1H[?25h[?25l[53;97H3[48;1H[?25h[?25l[53;86H~@k[48;1H[53;86H   [49;1H[53;97H4[49;1H[?25h[?25l[53;97H5[50;1H[?25h[?25l[53;97H6[51;1H[?25h[?25l[53;97H7[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M[m$3 = 0[38;5;81m^M[m[53;1H[K[53;96H48,1[11C0%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004h(gdb) continue[38;5;81m^M[m[53;96H[K[53;96H49,1[11C0%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M[mContinuing.[38;5;81m^M[m[53;96H[K[53;96H50,1[11C1%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [49;1H[1;52r[1;1H[4M[1;53r[49;1H[38;5;81m^M[m
+Hardware watchpoint 2: loopcnt[38;5;81m^M
+^M[m
+Old value = 10[38;5;81m^M[m[53;96H[K[53;96H51,1[11C1%[49;1H[?25h[?25l[53;86H~@k[49;1H[53;86H   [50;1H[53;97H2[50;1H[?25h[?25l[53;97H3[51;1H[?25h[?25l[53;86H~@k[51;1H[53;86H   [52;1H[53;97H4[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [51;1H[1;52r[1;1H[2M[1;53r[51;1HNew value = 20[38;5;81m^M
+^[[m[33mmain[38;5;81m^[[m[m ([38;5;81m^[[m[36margc[38;5;81m^[[m[m=2, [38;5;81m^[[m[36margv[38;5;81m^[[m[m=0x7fffffffe208) at [38;5;81m^[[m[32mcond-wait.c[38;5;81m^[[m[m:32[38;5;81m^M[m[53;96H[K[53;96H55,1[11C1%[51;1H[?25h[?25l[53;97H6[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H32    int rc=0;[38;5;81m^M[m[53;96H[K[53;96H57,1[11C2%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004h[38;5;81m^[[m[?2004l[38;5;81m^M^[[m[?2004h(gdb) next[38;5;81m^M[m[53;96H[K[53;96H58,1[11C2%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M[m37     time(&T);[38;5;81m^M[m[53;96H[K[53;96H59,1[11C2%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004h[38;5;81m^[[m[?2004l[38;5;81m^M^[[m[?2004h(gdb) step[38;5;81m^M[m[53;96H[K[53;96H60,1[11C3%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [51;1H[1;52r[1;1H[2M[1;53r[51;1H[38;5;81m^[[m[?2004l[38;5;81m^M[m38     printf("start time: %s", ctime(&T));[38;5;81m^M
+^[[m[?2004h[38;5;81m^[[m[?2004l[38;5;81m^M^[[m[?2004h(gdb) break profunc[38;5;81m^M[m[53;96H[K[53;96H61,1[11C3%[51;1H[?25h[?25l[53;86H~@k[51;1H[53;86H   [52;1H[53;97H2[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M[mBreakpoint 3 at [38;5;81m^[[m[34m0x555555555433[38;5;81m^[[m[m: file [38;5;81m^[[m[32mcond-wait.c[38;5;81m^[[m[m, line 78.[38;5;81m^M[m[53;96H[K[53;96H63,1[11C4%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004h(gdb) break 60[38;5;81m^M[m[53;96H[K[53;96H64,1[11C4%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M[mBreakpoint 4 at [38;5;81m^[[m[34m0x555555555341[38;5;81m^[[m[m: file [38;5;81m^[[m[32mcond-wait.c[38;5;81m^[[m[m, line 60.[38;5;81m^M[m[53;96H[K[53;96H65,1[11C4%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004h(gdb) watch work2s[38;5;81m^H[m [38;5;81m^H[mdo[38;5;81m^M[m[53;96H[K[53;96H66,1[11C5%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M[mHardware watchpoint 5: work2do[38;5;81m^M[m[53;96H[K[53;96H67,1[11C5%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004h(gdb) info breakpoints[38;5;81m^M[m[53;96H[K[53;96H68,1[11C5%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M[mNum     Type[11CDisp Enb Address[12CWhat[38;5;81m^M[m[53;96H[K[53;96H69,1[11C6%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H1[7Cbreakpoint     keep y   [38;5;81m^[[m[34m0x0000555555555208[38;5;81m^[[m[m in [38;5;81m^[[m[33mmain[38;5;81m^[[m[m at [38;5;81m^[[m[32mcond-wait.c[38;5;81m^[[m[m:30[38;5;81m^M[m[53;96H[K[53;96H70,1[11C6%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;4H[1;52r[52;1H
+[1;53r[52;5Hbreakpoint already hit 1 time[38;5;81m^M[m[53;96H[K[53;96H71,1-4[9C6%[52;4H[?25h[?25l[53;86H~@k[52;4H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H2[7Chw watchpoint  keep y[22Cloopcnt[38;5;81m^M[m[53;96H[K[53;96H72,1[11C7%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;4H[1;52r[52;1H
+[1;53r[52;5Hbreakpoint already hit 1 time[38;5;81m^M[m[53;96H[K[53;96H73,1-4[9C7%[52;4H[?25h[?25l[53;86H~@k[52;4H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H3[7Cbreakpoint     keep y   [38;5;81m^[[m[34m0x0000555555555433[38;5;81m^[[m[m in [38;5;81m^[[m[33mprofunc[38;5;81m^[[m[m at [38;5;81m^[[m[32mcond-wait.c[38;5;81m^[[m[m:78[38;5;81m^M[m[53;96H[K[53;96H74,1[11C8%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H4[7Cbreakpoint     keep y   [38;5;81m^[[m[34m0x0000555555555341[38;5;81m^[[m[m in [38;5;81m^[[m[33mmain[38;5;81m^[[m[m at [38;5;81m^[[m[32mcond-wait.c[38;5;81m^[[m[m:60[38;5;81m^M[m[53;96H[K[53;96H75,1[11C8%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H5[7Chw watchpoint  keep y[22Cwork2do[38;5;81m^M[m[53;96H[K[53;96H76,1[11C8%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004h(gdb) backtrace[38;5;81m^M[m[53;96H[K[53;96H77,1[11C9%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M[m#0  [38;5;81m^[[m[33mmain[38;5;81m^[[m[m ([38;5;81m^[[m[36margc[38;5;81m^[[m[m=2, [38;5;81m^[[m[36margv[38;5;81m^[[m[m=0x7fffffffe208) at [38;5;81m^[[m[32mcond-wait.c[38;5;81m^[[m[m:38[38;5;81m^M[m[53;96H[K[53;96H78,1[11C9%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004h(gdb) delete breakpoints[38;5;81m^M[m[53;96H[K[53;96H79,1[11C9%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M^[[m[?2004hDelete all breakpoints? (y or n) y[38;5;81m^M[m[53;96H[K[53;96H80,1[10C10%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M^[[m[?2004h(gdb) l[38;5;81m^H[m [38;5;81m^H[mquit[38;5;81m^M[m[53;96H[K[53;96H81,1[10C10%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M^[[m[?2004hA debugging session is active.[38;5;81m^M[m[53;96H[K[53;96H82,1[10C10%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^M[m[53;96H[K[53;96H83,1[10C11%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;5HInferior 1 [process 1770608] will be killed.[38;5;81m^M[m[53;96H[K[53;96H84,1-4[8C11%[52;4H[?25h[?25l[53;86H~@k[52;4H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^M[m[53;96H[K[53;96H85,1[10C12%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1HQuit anyway? (y or n) y[38;5;81m^M[m[53;96H[K[53;96H86,1[10C12%[52;1H[?25h[?25l[1;52r[1;1H[2M[1;53r[51;1H[38;5;81m^[[m[?2004l[38;5;81m^M^[[m[?2004h[38;5;81m^[[m]0;ssayedmnasim@odin: ~/cs3600/c[38;5;81m^G^[[m[01;32mssayedmnasim@odin[38;5;81m^[[m[00m:[38;5;81m^[[m[01;34m~/cs3600/c[38;5;81m^[[m[000[52;1Hm$ gdb cond-wait[38;5;81m^M[m[53;96H[K[53;96H87,1[10C13%[51;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M^[[m[35;1mGNU gdb (Debian 13.1-3) 13.1[38;5;81m^[[m[m[38;5;81m^M[m[53;96H[K[53;96H88,1[10C13%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1HCopyright (C) 2023 Free Software Foundation, Inc.[38;5;81m^M[m[53;96H[K[53;96H89,1[10C13%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1HLicense GPLv3+: GNU GPL version 3 or later <[38;5;81m^[[m[32mhttp://gnu.org/licenses/gpl.html[38;5;81m^[[m[m>[38;5;81m^M[m[53;96H[K[53;96H90,1[10C14%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1HThis is free software: you are free to change and redistribute it.[38;5;81m^M[m[53;96H[K[53;96H91,1[10C14%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1HThere is NO WARRANTY, to the extent permitted by law.[38;5;81m^M[m[53;96H[K[53;96H92,1[10C14%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1HType "show copying" and "show warranty" for details.[38;5;81m^M[m[53;96H[K[53;96H93,1[10C15%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1HThis GDB was configured as "x86_64-linux-gnu".[38;5;81m^M[m[53;96H[K[53;96H94,1[10C15%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1HType "show configuration" for configuration details.[38;5;81m^M[m[53;96H[K[53;96H95,1[10C16%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1HFor bug reporting instructions, please see:[38;5;81m^M[m[53;96H[K[53;96H96,1[10C16%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[32m<https://www.gnu.org/software/gdb/bugs/>[38;5;81m^[[m[m.[38;5;81m^M[m[53;96H[K[53;96H97,1[10C16%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1HFind the GDB manual and other documentation resources online at:[38;5;81m^M[m[53;96H[K[53;96H98,1[10C17%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;5H<[38;5;81m^[[m[32mhttp://www.gnu.org/software/gdb/documentation/[38;5;81m^[[m[m>.[38;5;81m^M[m[53;96H[K[53;96H99,1[10C17%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^M[m[53;96H[K[53;96H100,1[9C17%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1HFor help, type "help".[38;5;81m^M[m[53;96H[K[53;96H101,1[9C18%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1HType "apropos word" to search for commands related to "word"...[38;5;81m^M[m[53;96H[K[53;96H102,1[9C18%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1HReading symbols from [38;5;81m^[[m[32mcond-wait[38;5;81m^[[m[m...[38;5;81m^M[m[53;96H[K[53;96H103,1[9C18%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004h(gdb) break main[38;5;81m^M[m[53;96H[K[53;96H104,1[9C19%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M[mBreakpoint 1 at [38;5;81m^[[m[34m0x1208[38;5;81m^[[m[m: file [38;5;81m^[[m[32mcond-wait.c[38;5;81m^[[m[m, line 30.[38;5;81m^M[m[53;96H[K[53;96H105,1[9C19%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004h(gdb) watch rc[38;5;81m^M[m[53;96H[K[53;96H106,1[9C20%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M[mNo symbol "rc" in current context.[38;5;81m^M[m[53;96H[K[53;96H107,1[9C20%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004h(gdb) run 79[38;5;81m^H[m [38;5;81m^H[m0[38;5;81m^M[m[53;96H[K[53;96H108,1[9C20%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M[mStarting program: [38;5;81m^[[m[32m/home/stu/ssayedmnasim/cs3600/c/cond-wait[38;5;81m^[[m[m 70[38;5;81m^M[m[53;96H[K[53;96H109,1[9C21%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[46m[[mThread debugging using libthread_db enabled[46m][m[38;5;81m^M[m[53;96H[K[53;96H110,1[9C21%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[51;1H[[43C]
+Using host libthread_db library "[38;5;81m^[[m[32m/lib/x86_64-linux-gnu/libthread_db.so.1[38;5;81m^[[m[m".[38;5;81m^M[m[53;96H[K[53;96H111,1[9C21%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^M[m[53;96H[K[53;96H112,1[9C22%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1HBreakpoint 1, [38;5;81m^[[m[33mmain[38;5;81m^[[m[m ([38;5;81m^[[m[36margc[38;5;81m^[[m[m=2, [38;5;81m^[[m[36margv[38;5;81m^[[m[m=0x7fffffffe208) at [38;5;81m^[[m[32mcond-wait.c[38;5;81m^[[m[m:30[38;5;81m^M[m[53;96H[K[53;96H113,1[9C22%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H30    if (argc==2) [38;5;81m^M[m[53;96H[K[53;96H114,1[9C22%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004h[38;5;81m^[[m[?2004l[38;5;81m^M^[[m[?2004h(gdb) quit[38;5;81m^M[m[53;96H[K[53;96H115,1[9C23%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M^[[m[?2004hA debugging session is active.[38;5;81m^M[m[53;96H[K[53;96H116,1[9C23%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^M[m[53;96H[K[53;96H117,1[9C24%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;5HInferior 1 [process 1773566] will be killed.[38;5;81m^M[m[53;96H[K[53;96H118,1-4[7C24%[52;4H[?25h[?25l[53;86H~@k[52;4H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^M[m[53;96H[K[53;96H119,1[9C24%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1HQuit anyway? (y or n) y[38;5;81m^M[m[53;96H[K[53;96H120,1[9C25%[52;1H[?25h[?25l[1;52r[1;1H[2M[1;53r[51;1H[38;5;81m^[[m[?2004l[38;5;81m^M^[[m[?2004h[38;5;81m^[[m]0;ssayedmnasim@odin: ~/cs3600/c[38;5;81m^G^[[m[01;32mssayedmnasim@odin[38;5;81m^[[m[00m:[38;5;81m^[[m[01;34m~/cs3600/c[38;5;81m^[[m[000[52;1Hm$ time ./row_reu[38;5;81m^H[m [38;5;81m^H[mduce[38;5;81m^M[m[53;96H[K[53;96H121,1[9C25%[51;1H[?25h[?25l[53;86H~@k[51;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M^M[m[53;96H[K[53;96H122,1[9C26%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2HC allocating(malloc) 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H123,1[9C26%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2Hinitializing 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H124,1[9C26%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H1.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     0.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H125,1[9C27%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   1.00+  0.00i   0.00+  0.00i   0.00+  0.00i     1.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H126,1[9C27%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00+  0.00i     2.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H127,1[9C27%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   1.00+  0.00i     3.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H128,1[9C28%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hscrambling 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H129,1[9C28%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... min_norm=0.00 max_norm=38717.49 [38;5;81m^M[m[53;96H[K[53;96H130,1[9C28%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2Hrenorming 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H131,1[9C29%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... min_norm=0.00 max_norm=99.99 [38;5;81m^M[m[53;96H[K[53;96H132,1[9C29%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     3.99+  4.33i[38;5;81m^M[m[53;96H[K[53;96H133,1[9C30%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i    -5.20+  3.03i[38;5;81m^M[m[53;96H[K[53;96H134,1[9C30%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i    -1.12  -5.37i[38;5;81m^M[m[53;96H[K[53;96H135,1[9C30%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   -13.91+ 18.15i[38;5;81m^M[m[53;96H[K[53;96H136,1[9C31%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [51;1H[1;52r[1;1H[2M[1;53r[51;2Hstarting row reduction of 1024 X 1025 matrix ... [38;5;81m^M[m
+ ... on row  100 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H137,1[9C31%[51;1H[?25h[?25l[53;98H8[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  200 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H139,1[9C32%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  300 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H140,1[9C32%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  400 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H141,1[9C32%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  500 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H142,1[9C33%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  600 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H143,1[9C33%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  700 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H144,1[9C33%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  800 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H145,1[9C34%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  900 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H146,1[9C34%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row 1000 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H147,1[9C34%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H1.00+  0.00i   0.00+  0.00i   0.00+  0.00i  -0.00  -0.00i    -0.00  -0.00i[38;5;81m^M[m[53;96H[K[53;96H148,1[9C35%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00  -0.00i   1.00+  0.00i   0.00+  0.00i   0.00  -0.00i     1.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H149,1[9C35%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00  -0.00i     2.00  -0.00i[38;5;81m^M[m[53;96H[K[53;96H150,1[9C36%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;3H0.00  -0.00i   0.00+  0.00i   0.00+  0.00i   1.00+  0.00i     3.00  -0.00i[38;5;81m^M[m[53;96H[K[53;96H151,1[9C36%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2Hchecking solution of 1024 X 1025 linear system ... [38;5;81m^M[m[53;96H[K[53;96H152,1[9C36%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hsolution is valid.[38;5;81m^M[m[53;96H[K[53;96H153,1[9C37%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^M[m[53;96H[K[53;96H154,1[9C37%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^M[m[53;96H[K[53;96H155,1[9C37%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1Hreal    0m12.339s[38;5;81m^M[m[53;96H[K[53;96H156,1[9C38%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1Huser    0m12.335s[38;5;81m^M[m[53;96H[K[53;96H157,1[9C38%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1Hsys 0m0.004s[38;5;81m^M[m[53;96H[K[53;96H158,1[9C38%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [51;1H[1;52r[1;1H[2M[1;53r[51;1H[38;5;81m^[[m[?2004h[38;5;81m^[[m]0;ssayedmnasim@odin: ~/cs3600/c[38;5;81m^G^[[m[01;32mssayedmnasim@odin[38;5;81m^[[m[00m:[38;5;81m^[[m[01;34m~/cs3600/c[38;5;81m^[[m[00m$ time nicc[52;1He -n +10 ./row_reduce[38;5;81m^M[m[53;96H[K[53;96H159,1[9C39%[51;1H[?25h[?25l[53;86H~@k[51;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M^M[m[53;96H[K[53;96H160,1[9C39%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2HC allocating(malloc) 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H161,1[9C40%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hinitializing 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H162,1[9C40%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H1.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     0.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H163,1[9C40%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   1.00+  0.00i   0.00+  0.00i   0.00+  0.00i     1.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H164,1[9C41%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00+  0.00i     2.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H165,1[9C41%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   1.00+  0.00i     3.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H166,1[9C42%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hscrambling 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H167,1[9C42%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... min_norm=0.00 max_norm=32858.56 [38;5;81m^M[m[53;96H[K[53;96H168,1[9C42%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hrenorming 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H169,1[9C43%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... min_norm=0.00 max_norm=99.99 [38;5;81m^M[m[53;96H[K[53;96H170,1[9C43%[52;1H[?25h[?25l[1;52r[1;1H[2M[1;53r[51;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     1.76+  3.88i[38;5;81m^M[m
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     9.02 -20.32i[38;5;81m^M[m[53;96H[K[53;96H171,1[9C44%[51;1H[?25h[?25l[53;86H~@k[51;1H[53;86H   [52;1H[53;98H2[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i    14.81+  5.98i[38;5;81m^M[m[53;96H[K[53;96H173,1[9C44%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i    21.08  -7.86i[38;5;81m^M[m[53;96H[K[53;96H174,1[9C44%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hstarting row reduction of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H175,1[9C45%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  100 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H176,1[9C45%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  200 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H177,1[9C45%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  300 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H178,1[9C46%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  400 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H179,1[9C46%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  500 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H180,1[9C46%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  600 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H181,1[9C47%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  700 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H182,1[9C47%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  800 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H183,1[9C48%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  900 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H184,1[9C48%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row 1000 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H185,1[9C48%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H1.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     0.00  -0.00i[38;5;81m^M[m[53;96H[K[53;96H186,1[9C49%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   1.00+  0.00i   0.00+  0.00i   0.00+  0.00i     1.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H187,1[9C49%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00+  0.00i     2.00  -0.00i[38;5;81m^M[m[53;96H[K[53;96H188,1[9C49%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   1.00+  0.00i     3.00  -0.00i[38;5;81m^M[m[53;96H[K[53;96H189,1[9C50%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hchecking solution of 1024 X 1025 linear system ... [38;5;81m^M[m[53;96H[K[53;96H190,1[9C50%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hsolution is valid.[38;5;81m^M[m[53;96H[K[53;96H191,1[9C50%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^M[m[53;96H[K[53;96H192,1[9C51%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^M[m[53;96H[K[53;96H193,1[9C51%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1Hreal    0m11.635s[38;5;81m^M[m[53;96H[K[53;96H194,1[9C52%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1Huser    0m11.614s[38;5;81m^M[m[53;96H[K[53;96H195,1[9C52%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1Hsys 0m0.021s[38;5;81m^M[m[53;96H[K[53;96H196,1[9C52%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [51;1H[1;52r[1;1H[2M[1;53r[51;1H[38;5;81m^[[m[?2004h[38;5;81m^[[m]0;ssayedmnasim@odin: ~/cs3600/c[38;5;81m^G^[[m[01;32mssayedmnasim@odin[38;5;81m^[[m[00m:[38;5;81m^[[m[01;34m~/cs3600/c[38;5;81m^[[m[00m$ time nicc[52;1He -n +10 ./row_reduce-[38;5;81m^H[m [38;5;81m^H[m_thr 2[38;5;81m^M[m[53;96H[K[53;96H197,1[9C53%[51;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M^M[m[53;96H[K[53;96H198,1[9C53%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2Husing 2 cpus ..[38;5;81m^M[m[53;96H[K[53;96H199,1[9C53%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2HC allocating(malloc) 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H200,1[9C54%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hinitializing 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H201,1[9C54%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;3H1.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     0.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H202,1[9C55%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   1.00+  0.00i   0.00+  0.00i   0.00+  0.00i     1.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H203,1[9C55%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00+  0.00i     2.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H204,1[9C55%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   1.00+  0.00i     3.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H205,1[9C56%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hscrambling 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H206,1[9C56%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... min_norm=0.00 max_norm=22017.52 [38;5;81m^M[m[53;96H[K[53;96H207,1[9C56%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hrenorming 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H208,1[9C57%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [51;1H[1;52r[1;1H[2M[1;53r[51;2H... min_norm=0.00 max_norm=99.99 [38;5;81m^M[m
+  0.00+  0.00i   0.00  -0.00i   0.00+  0.00i   0.00+  0.00i    12.79+  2.71i[38;5;81m^M[m[53;96H[K[53;96H209,1[9C57%[51;1H[?25h[?25l[53;86H~@k[51;1H[53;86H   [52;1H[53;97H10[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.01+  0.01i   0.00+  0.00i   0.00+  0.00i    24.73  -4.28i[38;5;81m^M[m[53;96H[K[53;96H211,1[9C58%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i    -9.03+  0.88i[38;5;81m^M[m[53;96H[K[53;96H212,1[9C58%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i    20.14+  2.25i[38;5;81m^M[m[53;96H[K[53;96H213,1[9C58%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2Hstarting row reduction of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H214,1[9C59%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H..reduce_rows() instantiating matmode=0 cpus=2[38;5;81m^M[m[53;96H[K[53;96H215,1[9C59%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H..reduce_rows() instantiating matmode=1 cpus=2[38;5;81m^M[m[53;96H[K[53;96H216,1[9C60%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  100 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H217,1[9C60%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  200 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H218,1[9C60%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  300 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H219,1[9C61%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  400 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H220,1[9C61%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  500 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H221,1[9C61%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  600 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H222,1[9C62%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  700 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H223,1[9C62%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  800 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H224,1[9C62%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  900 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H225,1[9C63%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row 1000 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H226,1[9C63%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H..reduce_row(mode=0) returned 0 from pthread_join[38;5;81m^M[m[53;96H[K[53;96H227,1[9C64%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H..reduce_row(mode=1) returned 0 from pthread_join[38;5;81m^M[m[53;96H[K[53;96H228,1[9C64%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;3H1.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     0.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H229,1[9C64%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   1.00  -0.00i   0.00+  0.00i   0.00+  0.00i     1.00  -0.00i[38;5;81m^M[m[53;96H[K[53;96H230,1[9C65%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00+  0.00i     2.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H231,1[9C65%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H-0.00+  0.00i  -0.00+  0.00i  -0.00+  0.00i   1.00+  0.00i     3.00  -0.00i[38;5;81m^M[m[53;96H[K[53;96H232,1[9C65%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hchecking solution of 1024 X 1025 linear system ... [38;5;81m^M[m[53;96H[K[53;96H233,1[9C66%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hsolution is valid.[38;5;81m^M[m[53;96H[K[53;96H234,1[9C66%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^M[m[53;96H[K[53;96H235,1[9C66%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^M[m[53;96H[K[53;96H236,1[9C67%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1Hreal    0m3.535s[38;5;81m^M[m[53;96H[K[53;96H237,1[9C67%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1Huser    0m5.434s[38;5;81m^M[m[53;96H[K[53;96H238,1[9C68%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1Hsys 0m0.029s[38;5;81m^M[m[53;96H[K[53;96H239,1[9C68%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [51;1H[1;52r[1;1H[2M[1;53r[51;1H[38;5;81m^[[m[?2004h[38;5;81m^[[m]0;ssayedmnasim@odin: ~/cs3600/c[38;5;81m^G^[[m[01;32mssayedmnasim@odin[38;5;81m^[[m[00m:[38;5;81m^[[m[01;34m~/cs3600/c[38;5;81m^[[m[00m$ [38;5;81m^G[mtime nn[52;1Hice -n +10 ./row_reduce_thr 2[38;5;81m^H[m [38;5;81m^H[m4[38;5;81m^M[m[53;96H[K[53;96H240,1[9C68%[51;1H[?25h[?25l[53;86H~@k[51;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M^M[m[53;96H[K[53;96H241,1[9C69%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2Husing 4 cpus ..[38;5;81m^M[m[53;96H[K[53;96H242,1[9C69%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2HC allocating(malloc) 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H243,1[9C69%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hinitializing 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H244,1[9C70%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H1.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     0.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H245,1[9C70%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   1.00+  0.00i   0.00+  0.00i   0.00+  0.00i     1.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H246,1[9C71%[52;1H[?25h[?25l[1;52r[1;1H[2M[1;53r[51;3H0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00+  0.00i     2.00+  0.00i[38;5;81m^M[m
+  0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   1.00+  0.00i     3.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H247,1[9C71%[51;1H[?25h[?25l[53;86H~@k[51;1H[53;86H   [52;1H[53;98H8[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hscrambling 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H249,1[9C72%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... min_norm=0.00 max_norm=32307.18 [38;5;81m^M[m[53;96H[K[53;96H250,1[9C72%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2Hrenorming 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H251,1[9C72%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... min_norm=0.00 max_norm=99.99 [38;5;81m^M[m[53;96H[K[53;96H252,1[9C73%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i    -4.97  -2.93i[38;5;81m^M[m[53;96H[K[53;96H253,1[9C73%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H-0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i    -7.17 -11.04i[38;5;81m^M[m[53;96H[K[53;96H254,1[9C73%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   -23.71+ 11.20i[38;5;81m^M[m[53;96H[K[53;96H255,1[9C74%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   -16.29+  0.49i[38;5;81m^M[m[53;96H[K[53;96H256,1[9C74%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H..reduce_rows() instantiating matmode=0 cpus=4[38;5;81m^M[m[53;96H[K[53;96H257,1[9C74%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H..reduce_rows() instantiating matmode=1 cpus=4[38;5;81m^M[m[53;96H[K[53;96H258,1[9C75%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H..reduce_rows() instantiating matmode=2 cpus=4[38;5;81m^M[m[53;96H[K[53;96H259,1[9C75%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hstarting row reduction of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H260,1[9C76%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H..reduce_rows() instantiating matmode=3 cpus=4[38;5;81m^M[m[53;96H[K[53;96H261,1[9C76%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  100 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H262,1[9C76%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  200 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H263,1[9C77%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  300 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H264,1[9C77%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  400 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H265,1[9C77%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  500 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H266,1[9C78%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  600 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H267,1[9C78%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  700 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H268,1[9C78%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  800 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H269,1[9C79%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  900 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H270,1[9C79%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row 1000 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H271,1[9C80%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H..reduce_row(mode=0) returned 0 from pthread_join[38;5;81m^M[m[53;96H[K[53;96H272,1[9C80%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H..reduce_row(mode=1) returned 0 from pthread_join[38;5;81m^M[m[53;96H[K[53;96H273,1[9C80%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H..reduce_row(mode=2) returned 0 from pthread_join[38;5;81m^M[m[53;96H[K[53;96H274,1[9C81%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H..reduce_row(mode=3) returned 0 from pthread_join[38;5;81m^M[m[53;96H[K[53;96H275,1[9C81%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H1.00+  0.00i   0.00+ -0.00i   0.00+ -0.00i   0.00+ -0.00i    -0.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H276,1[9C81%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   1.00+  0.00i   0.00+  0.00i   0.00+  0.00i     1.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H277,1[9C82%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00+  0.00i     2.00  -0.00i[38;5;81m^M[m[53;96H[K[53;96H278,1[9C82%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   1.00+  0.00i     3.00  -0.00i[38;5;81m^M[m[53;96H[K[53;96H279,1[9C82%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hchecking solution of 1024 X 1025 linear system ... [38;5;81m^M[m[53;96H[K[53;96H280,1[9C83%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2Hsolution is valid.[38;5;81m^M[m[53;96H[K[53;96H281,1[9C83%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^M[m[53;96H[K[53;96H282,1[9C84%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^M[m[53;96H[K[53;96H283,1[9C84%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1Hreal    0m2.724s[38;5;81m^M[m[53;96H[K[53;96H284,1[9C84%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1Huser    0m5.799s[38;5;81m^M[m[53;96H[K[53;96H285,1[9C85%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1Hsys 0m0.052s[38;5;81m^M[m[53;96H[K[53;96H286,1[9C85%[52;1H[?25h[?25l[1;52r[1;1H[2M[1;53r[51;1H[38;5;81m^[[m[?2004h[38;5;81m^[[m]0;ssayedmnasim@odin: ~/cs3600/c[38;5;81m^G^[[m[01;32mssayedmnasim@odin[38;5;81m^[[m[00m:[38;5;81m^[[m[01;34m~/cs3600/c[38;5;81m^[[m[00m$ time nicc[52;1He -n +10 ./row_reduce_thr 4[38;5;81m^H[m [38;5;81m^H[m9[38;5;81m^H[m [38;5;81m^H[m8[38;5;81m^M[m[53;96H[K[53;96H287,1[9C85%[51;1H[?25h[?25l[53;86H~@k[51;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H[38;5;81m^[[m[?2004l[38;5;81m^M^M[m[53;96H[K[53;96H288,1[9C86%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Husing 8 cpus ..[38;5;81m^M[m[53;96H[K[53;96H289,1[9C86%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [51;1H[1;52r[1;1H[2M[1;53r[51;2HC allocating(malloc) 1024 X 1025 matrix ... [38;5;81m^M[m
+ initializing 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H290,1[9C87%[51;1H[?25h[?25l[53;86H~@k[51;1H[53;86H   [52;1H[53;98H1[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H1.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     0.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H292,1[9C87%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   1.00+  0.00i   0.00+  0.00i   0.00+  0.00i     1.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H293,1[9C88%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   1.00+  0.00i   0.00+  0.00i     2.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H294,1[9C88%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   1.00+  0.00i     3.00+  0.00i[38;5;81m^M[m[53;96H[K[53;96H295,1[9C88%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hscrambling 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H296,1[9C89%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... min_norm=0.00 max_norm=27546.92 [38;5;81m^M[m[53;96H[K[53;96H297,1[9C89%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2Hrenorming 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H298,1[9C89%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... min_norm=0.00 max_norm=99.99 [38;5;81m^M[m[53;96H[K[53;96H299,1[9C90%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   -14.32+ 11.99i[38;5;81m^M[m[53;96H[K[53;96H300,1[9C90%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     4.33  -4.20i[38;5;81m^M[m[53;96H[K[53;96H301,1[9C90%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00+  0.00i   0.00+  0.00i   0.00+  0.00i     6.81+  5.22i[38;5;81m^M[m[53;96H[K[53;96H302,1[9C91%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;3H0.00+  0.00i   0.00  -0.00i   0.00+  0.00i   0.00+  0.00i    -4.69+  6.67i[38;5;81m^M[m[53;96H[K[53;96H303,1[9C91%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H..reduce_rows() instantiating matmode=0 cpus=8[38;5;81m^M[m[53;96H[K[53;96H304,1[9C92%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H..reduce_rows() instantiating matmode=2 cpus=8[38;5;81m^M[m[53;96H[K[53;96H305,1[9C92%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H..reduce_rows() instantiating matmode=1 cpus=8[38;5;81m^M[m[53;96H[K[53;96H306,1[9C92%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H..reduce_rows() instantiating matmode=3 cpus=8[38;5;81m^M[m[53;96H[K[53;96H307,1[9C93%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H..reduce_rows() instantiating matmode=4 cpus=8[38;5;81m^M[m[53;96H[K[53;96H308,1[9C93%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H..reduce_rows() instantiating matmode=5 cpus=8[38;5;81m^M[m[53;96H[K[53;96H309,1[9C93%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H..reduce_rows() instantiating matmode=6 cpus=8[38;5;81m^M[m[53;96H[K[53;96H310,1[9C94%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2Hstarting row reduction of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H311,1[9C94%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H..reduce_rows() instantiating matmode=7 cpus=8[38;5;81m^M[m[53;96H[K[53;96H312,1[9C94%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  100 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H313,1[9C95%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  200 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H314,1[9C95%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  300 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H315,1[9C96%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  400 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H316,1[9C96%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  500 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H317,1[9C96%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row  600 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H318,1[9C97%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  700 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H319,1[9C97%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  800 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H320,1[9C97%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;2H... on row  900 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H321,1[9C98%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;2H... on row 1000 of 1024 X 1025 matrix ... [38;5;81m^M[m[53;96H[K[53;96H322,1[9C98%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H..reduce_row(mode=0) returned 0 from pthread_join[38;5;81m^M[m[53;96H[K[53;96H323,1[9C98%[52;1H[?25h[?25l[1;52r[52;1H
+[1;53r[52;1H..reduce_row(mode=1) returned 0 from pthread_join[38;5;81m^M[m[53;96H[K[53;96H324,1[9C99%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H..reduce_row(mode=2) returned 0 from pthread_join[38;5;81m^M[m[53;96H[K[53;96H325,1[9C99%[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[1;52r[52;1H
+[1;53r[52;1H..r[53;96H[K[53;96H326,1[9CBot[52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H~@k[52;1H[53;86H   [52;1H[?25h[?25l[53;86H

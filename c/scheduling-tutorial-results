@@ -1,0 +1,102 @@
+SCHEDULING TUTORIAL RESULTS
+
+The impact of nice values on a cpu intensive process.
+
+Step 1. Start with the default nice value of 0 (priority 20):
+
+$ time ./row_reduce
+ From another window the output from top with CPU used (hit 'f' 'j'):
+   PID USER      PR  NI  VIRT  RES  SHR S  %CPU %MEM  TIME+   P COMMAND 
+ 29542 donna     20   0 28072  16m  836 R  100  0.0   0:13.40 7 row_reduce  
+
+The process takes up 100% of the CPU time. By default the priority of 
+user programs is 20 with a nice value of 0.
+
+   real    0m35.052s
+   user    0m35.026s
+   sys     0m0.024s
+
+Step 2. Now try it with the worst possible nice value of +19:
+
+  $ time nice -n +19  ./row_reduce 2>/dev/null
+
+   PID USER      PR  NI  VIRT  RES  SHR S  %CPU %MEM  TIME+   P COMMAND 
+ 30528 donna     39  19 28072  16m  836 R  100  0.0   0:33.74 7 row_reduce 
+   real    0m36.164s
+   user    0m36.150s
+   sys     0m0.016s
+
+Step 3. su to root to set priority to highest value (Priority 0 and nice -20): 
+  $ sudo su
+  $ time nice -n -20  ./row_reduce 2>/dev/null
+   PID USER      PR  NI  VIRT  RES  SHR S  %CPU %MEM  TIME+   P COMMAND 
+   2400 root      0 -20 28072  16m  836 R  100  0.0   0:18.02 row_reduce         
+  Setting highest priority only slightly improves processing time:
+  real    0m34.570s
+  user    0m34.554s
+  sys     0m0.020s
+
+Conclusions: 
+1) linux kernel does round-robin scheduling that gives some, but not much, 
+   preference to process priority.
+2) Sleipnir is so fast that any speedup is difficult to track
+
+Demonstrate how linux schedules its 8 processors.
+
+From top hit '1' (one) to toggle to viewing all 8 CPUs.
+
+These results are from scheduling row_reduce_thr.c across 1 - 8 processors.
+
+Observations and Conclusion:
+The times below will vary slightly across runs depending on what is happening 
+on the system at the time. However, the results accurately depict the correct 
+trend, which is that scheduling across multiple processors is beneficial only 
+up to a certain point for this code. No improvement is made past 6 processors.
+In fact, performance worsens as you schedule to 7 or 8 processors.
+
+Why is this? 
+The overhead of maintaining cache across the processors (cache coherency) in 
+this code will eventually outweigh any benefit gained by using multiple 
+processors.
+===========================================================================
+
+$ time ./row_reduce_thr 1 2>/dev/null
+real    0m9.822s
+user    0m9.765s
+sys     0m0.044s
+
+$ time ./row_reduce_thr 2 2>/dev/null
+real    0m6.896s
+user    0m9.605s
+sys     0m0.040s
+
+$ time ./row_reduce_thr 3 2>/dev/null
+real    0m5.951s
+user    0m9.833s
+sys     0m0.048s
+
+$ time ./row_reduce_thr 4 2>/dev/null
+real    0m5.714s
+user    0m10.289s
+sys     0m0.076s
+
+$ time ./row_reduce_thr 5 2>/dev/null
+real    0m5.468s
+user    0m11.009s
+sys     0m0.052s
+
+$ time ./row_reduce_thr 6 2>/dev/null
+real    0m5.293s
+user    0m11.305s
+sys     0m0.084s
+
+$ time ./row_reduce_thr 7 2>/dev/null
+real    0m5.325s
+user    0m11.709s
+sys     0m0.096s
+
+$ time ./row_reduce_thr 8 2>/dev/null
+real    0m5.398s
+user    0m11.281s
+sys     0m0.100s
+

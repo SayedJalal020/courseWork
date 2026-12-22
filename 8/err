@@ -1,0 +1,30 @@
+semget(0x410609ce, 2, IPC_CREAT|0666)   = 23920686
+semctl(23920686, 0, SETVAL, 0x1)        = 0
+semctl(23920686, 0, GETVAL, NULL)       = 1
+semctl(23920686, 1, SETVAL, NULL)       = 0
+semctl(23920686, 1, GETVAL, NULL)       = 0
+strace: Process 4009225 attached
+strace: Process 4009226 attached
+[pid 4009226] semtimedop(23920686, [{sem_num=0, sem_op=-1, sem_flg=SEM_UNDO}], 1, NULL) = 0
+[pid 4009225] semtimedop(23920686, [{sem_num=1, sem_op=-1, sem_flg=SEM_UNDO}], 1, NULL <unfinished ...>
+[pid 4009226] semtimedop(23920686, [{sem_num=1, sem_op=1, sem_flg=SEM_UNDO}], 1, NULL) = 0
+[pid 4009226] semtimedop(23920686, [{sem_num=0, sem_op=-1, sem_flg=SEM_UNDO}], 1, NULL <unfinished ...>
+[pid 4009225] <... semtimedop resumed>) = 0
+[pid 4009225] semtimedop(23920686, [{sem_num=0, sem_op=1, sem_flg=SEM_UNDO}], 1, NULL <unfinished ...>
+[pid 4009226] <... semtimedop resumed>) = 0
+[pid 4009225] <... semtimedop resumed>) = 0
+[pid 4009225] semtimedop(23920686, [{sem_num=1, sem_op=-1, sem_flg=SEM_UNDO}], 1, NULL <unfinished ...>
+[pid 4009226] semtimedop(23920686, [{sem_num=1, sem_op=1, sem_flg=SEM_UNDO}], 1, NULL) = 0
+[pid 4009225] <... semtimedop resumed>) = 0
+[pid 4009226] semtimedop(23920686, [{sem_num=0, sem_op=-1, sem_flg=SEM_UNDO}], 1, NULL <unfinished ...>
+[pid 4009225] semtimedop(23920686, [{sem_num=0, sem_op=1, sem_flg=SEM_UNDO}], 1, NULL <unfinished ...>
+[pid 4009226] <... semtimedop resumed>) = 0
+[pid 4009225] <... semtimedop resumed>) = 0
+[pid 4009225] semtimedop(23920686, [{sem_num=1, sem_op=-1, sem_flg=SEM_UNDO}], 1, NULL <unfinished ...>
+[pid 4009226] semtimedop(23920686, [{sem_num=1, sem_op=1, sem_flg=SEM_UNDO}], 1, NULL) = 0
+[pid 4009225] <... semtimedop resumed>) = 0
+[pid 4009226] +++ exited with 0 +++
+[pid 4009225] semtimedop(23920686, [{sem_num=0, sem_op=1, sem_flg=SEM_UNDO}], 1, NULL) = 0
+[pid 4009225] +++ exited with 0 +++
+semctl(23920686, 0, IPC_RMID, NULL)     = 0
++++ exited with 0 +++
