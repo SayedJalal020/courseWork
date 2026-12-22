@@ -1,0 +1,12 @@
+a.	Try to display first 10 Fibonacci number 
+recursive 1 microsec - iterative 0 microsec
+
+b.	Try to display first 50 Fibonacci number
+recursive 163006963 - iterative 0 microsec
+
+c.	Try to display first 100 Fibonacci number
+take too long waited at lest 5 min still didnt finish
+
+d.	Try to display first 500 Fibonacci number
+e.	Try to display first 1000 Fibonacci number
+

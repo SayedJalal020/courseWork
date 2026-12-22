@@ -1,0 +1,7 @@
+1) i would try to find two number starting form the lowest that are divisible by the numberand then try to see if there is such a number if not it will give the mulitpy of the the two number a safe bet
+
+2)
+1. first i would ask for the number
+2. i will start a loop and try to see if it is divisible by boht the number starting form 13. increment the number till reach a solution for the answer
+4. store the solution and exit loop
+5. show the soultion
