@@ -1,0 +1,15 @@
+In this program, I computed the determinant of a 5×5 matrix using a recursive approach based on cofactor expansion. The function reduces the matrix size step by step by creating submatrices and applying alternating signs. When the matrix size reaches 1×1, the recursion stops and returns the single value. This method ensures that the determinant is computed correctly for any valid 5×5 matrix, including non-triangular ones.
+
+The key used for decoding is derived from the determinant. First, the absolute value of the determinant is taken to avoid negative values. Then, the result is reduced using modulo 26, since the decoding only applies to uppercase letters (A–Z). This produces a shift value between 0 and 25, which is used to decode the payload.
+
+To check whether a token is valid, the program splits the token into three parts: HEADER, PAYLOAD, and SIGNATURE. The payload is decoded using the derived key by shifting each letter backward in the alphabet. After decoding, the program computes a checksum by iterating through each character and applying the formula:
+total = (total * 31 + Character'Pos(character)) mod 100000.
+This computed checksum is then compared to the signature from the token. If they match, the token is accepted; otherwise, it is rejected.
+
+For the final challenge case, my program produced the decoded message:
+"THAT BRAIN OF MINE IS SOMETHING MORE THAN MERELY MORTAL AS TIME WILL SHOW"
+with a delivery code of 27668. This confirmed that the full decoding and validation process worked correctly.
+
+One problem I encountered while building this program was a CONSTRAINT_ERROR caused by string length mismatches when splitting the token. I solved this by carefully tracking substring lengths and only assigning the exact number of characters needed. This ensured that all string operations stayed within valid bounds and prevented runtime errors.
+
+Overall, this activity helped me understand file input, string parsing, matrix operations, and modular program design in Ada.
