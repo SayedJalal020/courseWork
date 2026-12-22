@@ -1,0 +1,21 @@
+agill    pts/5        Dec  5 13:20 (16.98.109.150)
+agill    pts/8        Dec  5 13:20 (16.98.109.150)
+albert   pts/25       Nov 22 08:25 (tmux(3182419).%1)
+amolina  pts/23       Dec  6 09:09 (136.168.86.199)
+amolina  pts/24       Dec  6 09:10 (136.168.86.199)
+aperez2  pts/3        Dec  6 09:54 (136.168.85.246)
+arodriguez pts/13       Nov  5 15:31 (tmux(627554).%0)
+cschmiedel pts/14       Dec  6 08:45 (136.168.201.2)
+esanchez pts/10       Dec  6 10:14 (71.93.245.24)
+gordon   pts/6        Dec  6 10:25 (136.168.201.155)
+ldavid   pts/53       Sep 26 16:22 (tmux(2015726).%0)
+macosta2 pts/11       Dec  6 09:34 (97.71.92.20)
+mbeltran pts/4        Dec  6 10:20 (136.168.81.140)
+mguillory pts/9        Dec  6 10:13 (136.168.55.84)
+mmagana  pts/7        Dec  6 10:01 (136.168.54.140)
+paul     pts/30       Dec  6 09:12 (136.168.35.30)
+ssayedmnasim pts/1        Dec  6 09:53 (136.168.83.120)
+steve    pts/0        Sep 21 11:55
+steve    pts/2        Nov 28 04:23 (tmux(2595143).%1)
+steve    tty1         Sep 21 11:55
+:%normal! WD

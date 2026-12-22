@@ -1,0 +1,15 @@
+
+2020
+2240
+2650
+3500
+8
+MID2B_2020MW_SayedJalalSayedmNasim.cpp
+Practice
+assignments
+bin
+dead.letter
+mail
+midterm2
+public_html
+sample.forward
