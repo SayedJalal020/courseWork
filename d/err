@@ -1,0 +1,24 @@
+execve("./dflab13", ["./dflab13", "poem2", "poem2.cpy"], 0x7ffe11e5d7d0 /* 31 vars */) = 0
+mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f5d9d6d9000
+access("/etc/ld.so.preload", R_OK)      = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=161995, ...}, AT_EMPTY_PATH) = 0
+mmap(NULL, 161995, PROT_READ, MAP_PRIVATE, 3, 0) = 0x7f5d9d6b1000
+openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\20t\2\0\0\0\0\0"..., 832) = 832
+newfstatat(3, "", {st_mode=S_IFREG|0755, st_size=1926232, ...}, AT_EMPTY_PATH) = 0
+mmap(NULL, 1974096, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x7f5d9d4cf000
+mmap(0x7f5d9d4f5000, 1400832, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x26000) = 0x7f5d9d4f5000
+mmap(0x7f5d9d64b000, 339968, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x17c000) = 0x7f5d9d64b000
+mmap(0x7f5d9d69e000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1cf000) = 0x7f5d9d69e000
+mmap(0x7f5d9d6a4000, 53072, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x7f5d9d6a4000
+mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f5d9d4cc000
+openat(AT_FDCWD, "poem2", O_RDONLY)     = 3
+newfstatat(3, "", {st_mode=S_IFREG|0604, st_size=1720, ...}, AT_EMPTY_PATH) = 0
+newfstatat(1, "", {st_mode=S_IFCHR|0700, st_rdev=makedev(0x88, 0x26), ...}, AT_EMPTY_PATH) = 0
+write(1, "Input filesize 1720 bytes.\n", 27) = 27
+mmap(NULL, 1720, PROT_READ, MAP_PRIVATE, 3, 0) = 0x7f5d9d6d8000
+mmap(NULL, 1720, PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f5d9d6d7000
+openat(AT_FDCWD, "poem2.cpy", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 4
+write(4, 0x7f5d9d6d7000, 1720)          = 1720
++++ exited with 0 +++
