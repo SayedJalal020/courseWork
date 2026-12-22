@@ -1,0 +1,20 @@
+keyboard input, timer, i/o device
+F
+C
+Operating system
+Suspended state
+C
+sequence of instructions
+T
+code and data
+F
+A
+A
+Processs spawning
+D
+terminate
+Memory
+T
+F
+B
+zero and a postive int

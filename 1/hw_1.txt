@@ -1,0 +1,25 @@
+stack pointer
+t
+f
+d
+a
+t
+t
+f
+secondary memory
+t
+d
+t
+t
+IR
+Mapping function
+Index registers
+d
+a
+Instruction cycle
+binary
+d
+a
+a
+f
+acknowledge signal

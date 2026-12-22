@@ -1,0 +1,25 @@
+terminals
+f
+t
+b
+b
+t
+t
+t
+monitor
+f
+c
+t
+real time processing
+efficiency
+long term storage
+virtual memory
+c
+b
+t
+multiprograming
+OS
+a
+c
+d
+f

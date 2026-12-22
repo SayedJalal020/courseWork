@@ -1,0 +1,6 @@
+[pid 2920587] write(3, "2025-09-16 18:00:18\n", 20) = 20
+[pid 2920587] write(3, "fib 10 = 55\n", 12) = 12
+[pid 2920587] +++ exited with 10 +++
+--- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=2920587, si_uid=11887, si_status=10, si_utime=0, si_stime=0} ---
+write(1, "my child (2920587) exited with c"..., 40) = 40
++++ exited with 0 +++

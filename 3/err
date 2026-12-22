@@ -1,0 +1,10 @@
+rt_sigprocmask(SIG_BLOCK, ~[RTMIN RT_1], NULL, 8) = 0
+rt_sigaction(SIGUSR1, {sa_handler=0x55995ca85239, sa_mask=~[RTMIN RT_1], sa_flags=SA_RESTORER, sa_restorer=0x7f0806acb050}, NULL, 8) = 0
+strace: Process 1915280 attached
+[pid 1915279] kill(1915280, SIGTERM)    = 0
+[pid 1915279] kill(1915280, SIGUSR1)    = 0
+[pid 1915280] rt_sigsuspend(~[USR1 RTMIN RT_1], 8) = ? ERESTARTNOHAND (To be restarted if no handler)
+[pid 1915280] --- SIGUSR1 {si_signo=SIGUSR1, si_code=SI_USER, si_pid=1915279, si_uid=11887} ---
+[pid 1915280] rt_sigreturn({mask=~[KILL STOP RTMIN RT_1]}) = -1 EINTR (Interrupted system call)
+[pid 1915280] +++ exited with 0 +++
++++ exited with 0 +++
